@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-swipe-back",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "license": "MIT",
   "description": "Left-edge swipe on the phone Web UI: perform the available back step first, otherwise open the session list drawer.",
   "type": "module",
@@ -51,7 +51,7 @@
     "docs/assets/screenshots"
   ],
   "engines": {
-    "dsh": ">=0.2.3-alpha.4"
+    "dsh": ">=0.2.3-alpha.4 <0.2.4-0"
   },
   "dsh": {
     "bundle": {
