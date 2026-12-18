@@ -12,11 +12,11 @@ importers:
         specifier: 4.2.1
         version: 4.2.1
       '@deepseek-ai/dsh-client-ui-layout':
-        specifier: 0.3.0-rc.3
-        version: 0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)
+        specifier: 0.3.0-rc.4
+        version: 0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)
       '@deepseek-ai/dsh-client-ui-sidebar-right':
-        specifier: 0.3.0-rc.3
-        version: 0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)
+        specifier: 0.3.0-rc.4
+        version: 0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2
@@ -44,13 +44,13 @@ packages:
   '@deepseek-ai/cosmokit@1.10.1':
     resolution: {integrity: sha512-Bt+qKeTm3T+07KAgycJ4CovtSOBeb3XVxqDGa6tKj/UR7qaw2qFeXvGEzdfziQ2pBNSEO21myoREMI6Yy4XyxA==}
 
-  '@deepseek-ai/dsh-client-ui-layout@0.3.0-rc.3':
-    resolution: {integrity: sha512-mvUxgCxUU1RyXPfhYR0oGpO2YT8Kz7zLMdAZmQvuAXTRZRCso3MUGgJUik3j9beymdnLAJtU9Bxi7926KDnPxg==}
+  '@deepseek-ai/dsh-client-ui-layout@0.3.0-rc.4':
+    resolution: {integrity: sha512-OIZ7wOKCRz+CWehZCkpQ4KS2IkKcERcpw6SRnjs4x7evjGmwEmmsQywctd9RXjp0G/uuNj3Htu9rHor78OwgvQ==}
     peerDependencies:
       '@deepseek-ai/cordis': ~4.2.1
 
-  '@deepseek-ai/dsh-client-ui-sidebar-right@0.3.0-rc.3':
-    resolution: {integrity: sha512-5tfBOk9sg7eTE0GvnA0ma9LFQZjdVlDVtGYdmIWaa+YbKe0c6z83JCkpQaYmI3JRid6Nx12WzvuicRXE8G/hqQ==}
+  '@deepseek-ai/dsh-client-ui-sidebar-right@0.3.0-rc.4':
+    resolution: {integrity: sha512-E9r1cJ767nAoYZmk0BaBzvQqsR9RA6JGARy3zv17VBIkS+l/RM6bRLwi0DYB34xOYYre4yPRmJwh1KbYVGpm0A==}
     peerDependencies:
       '@deepseek-ai/cordis': ~4.2.1
 
@@ -238,11 +238,11 @@ snapshots:
 
   '@deepseek-ai/cosmokit@1.10.1': {}
 
-  '@deepseek-ai/dsh-client-ui-layout@0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)':
+  '@deepseek-ai/dsh-client-ui-layout@0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)':
     dependencies:
       '@deepseek-ai/cordis': 4.2.1
 
-  '@deepseek-ai/dsh-client-ui-sidebar-right@0.3.0-rc.3(@deepseek-ai/cordis@4.2.1)':
+  '@deepseek-ai/dsh-client-ui-sidebar-right@0.3.0-rc.4(@deepseek-ai/cordis@4.2.1)':
     dependencies:
       '@deepseek-ai/cordis': 4.2.1
 
