@@ -22,10 +22,10 @@ Captured with touch input in Chromium's mobile viewport (Chinese UI), not the iO
 **Open drawer with edge swipe**
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
-width="312" alt="Session drawer open" src="docs/assets/screenshots/main-light.png"> </picture>
+width="363" alt="Session drawer open" src="docs/assets/screenshots/main-light.png"> </picture>
 
 **Swipe left across drawer to dismiss**
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/dismiss-dark.png">
-<img width="312" alt="Session drawer closed" src="docs/assets/screenshots/dismiss-light.png"> </picture>
+<img width="363" alt="Session drawer closed" src="docs/assets/screenshots/dismiss-light.png"> </picture>
 
