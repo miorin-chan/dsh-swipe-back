@@ -18,7 +18,13 @@
 
 截图来自 Chromium 移动视口触摸输入测试，不代表 iOS 系统原生返回手势。
 
-| 操作结果 | 浅色 | 深色 |
-| --- | --- | --- |
-| 从左边缘右滑打开抽屉 | ![浅色会话抽屉打开](docs/assets/screenshots/main-light.png) | ![深色会话抽屉打开](docs/assets/screenshots/main-dark.png) |
-| 在抽屉上左滑回到会话 | ![浅色会话抽屉收起](docs/assets/screenshots/dismiss-light.png) | ![深色会话抽屉收起](docs/assets/screenshots/dismiss-dark.png) |
+**从左边缘右滑打开抽屉**
+
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
+width="312" alt="会话抽屉打开" src="docs/assets/screenshots/main-light.png"> </picture>
+
+**在抽屉上左滑回到会话**
+
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/dismiss-dark.png">
+<img width="312" alt="会话抽屉收起" src="docs/assets/screenshots/dismiss-light.png"> </picture>
+

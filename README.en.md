@@ -19,7 +19,13 @@ in this directory and select it in **Plugins → Add plugin**.
 
 Captured with touch input in Chromium's mobile viewport (Chinese UI), not the iOS system back gesture.
 
-| Result | Light | Dark |
-| --- | --- | --- |
-| Open drawer with edge swipe | ![Light theme, session drawer open](docs/assets/screenshots/main-light.png) | ![Dark theme, session drawer open](docs/assets/screenshots/main-dark.png) |
-| Swipe left across drawer to dismiss | ![Light theme, session drawer closed](docs/assets/screenshots/dismiss-light.png) | ![Dark theme, session drawer closed](docs/assets/screenshots/dismiss-dark.png) |
+**Open drawer with edge swipe**
+
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
+width="312" alt="Session drawer open" src="docs/assets/screenshots/main-light.png"> </picture>
+
+**Swipe left across drawer to dismiss**
+
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/dismiss-dark.png">
+<img width="312" alt="Session drawer closed" src="docs/assets/screenshots/dismiss-light.png"> </picture>
+
