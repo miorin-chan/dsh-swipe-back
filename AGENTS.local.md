@@ -58,3 +58,7 @@
 
 `npm run build:tools` 从 `scripts/` 下的 `.mts` 生成同路径 `.mjs`，Git 跟踪 TypeScript 源码。
 Node.js 22.18 或更新版本直接运行 `.test.mts`。
+
+- 功能截图场景定义在 `scripts/shots.mts`，
+  由公开工具 [`@miorin/dsh-plugin-shots`](https://github.com/miorin-chan/dsh-plugin-shots) 驱动（运行
+  `npx @miorin/dsh-plugin-shots` 产候选图，加 `--write` 原地更新 `docs/assets/screenshots/`）。
