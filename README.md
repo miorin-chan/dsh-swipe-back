@@ -21,10 +21,10 @@
 **从左边缘右滑打开抽屉**
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
-width="363" alt="会话抽屉打开" src="docs/assets/screenshots/main-light.png"> </picture>
+width="312" alt="会话抽屉打开" src="docs/assets/screenshots/main-light.png"> </picture>
 
 **在抽屉上左滑回到会话**
 
 <picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/dismiss-dark.png">
-<img width="363" alt="会话抽屉收起" src="docs/assets/screenshots/dismiss-light.png"> </picture>
+<img width="312" alt="会话抽屉收起" src="docs/assets/screenshots/dismiss-light.png"> </picture>
 
