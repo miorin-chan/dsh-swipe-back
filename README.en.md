@@ -12,8 +12,7 @@ to take the first available action:
 5. Open the session list drawer.
 
 Steps 2–5 apply in Home Screen PWAs or tabs without prior history so Safari keeps its system back gesture.
-Enable **Swipe back** in **Mobile Modular Improvement Plan**, or run `pnpm install --frozen-lockfile`
-in this directory and select it in **Plugins → Add plugin**.
+Run `pnpm install --frozen-lockfile` in this directory and select it in **Plugins → Add plugin**.
 
 ## Screenshots
 
