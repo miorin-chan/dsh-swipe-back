@@ -6,6 +6,7 @@
       "id": "enabled",
       "control": "switch",
       "group": "@miorin/dsh-atlas-profile#layout",
+      "platform": "mobile",
       "title": {
         "de": "Zurückwischen",
         "en": "Swipe back",
