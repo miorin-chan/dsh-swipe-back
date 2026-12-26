@@ -1,15 +1,49 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { test } from 'node:test'
-import { runInNewContext } from 'node:vm'
+import { afterEach, test } from 'node:test'
+import { createTestContext, loadClientBundle } from '@miorin/dsh-plugin-test-kit'
 
-const artifact = readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+const bundle = loadClientBundle(new URL('../client.js', import.meta.url), {
+  expectedId: '@miorin/dsh-swipe-back',
+})
 
-function fixture({ panel = 'plugins', drawerOpen = false, rightOpen = false, history = 1, standalone = false } = {}) {
-  const actions = []
-  const listeners = new Map()
+const cleanups: Array<() => void> = []
+afterEach(() => {
+  while (cleanups.length > 0) cleanups.pop()?.()
+})
+
+function installGlobals(globals: Record<string, unknown>) {
+  const previous = new Map<string, PropertyDescriptor | undefined>()
+  for (const [key, value] of Object.entries(globals)) {
+    previous.set(key, Object.getOwnPropertyDescriptor(globalThis, key))
+    Object.defineProperty(globalThis, key, { value, configurable: true, writable: true })
+  }
+  return () => {
+    for (const [key, descriptor] of previous) {
+      if (descriptor !== undefined) Object.defineProperty(globalThis, key, descriptor)
+      else Reflect.deleteProperty(globalThis, key)
+    }
+  }
+}
+
+function fixture({ panel = 'plugins', drawerOpen = false, rightOpen = false, history = 1, standalone = false }: {
+  panel?: string | null
+  drawerOpen?: boolean
+  rightOpen?: boolean
+  history?: number
+  standalone?: boolean
+} = {}) {
+  const actions: string[] = []
+  const listeners = new Map<string, (event?: any) => void>()
   const element = { getClientRects: () => [{}] }
-  const state = { panel, drawerOpen, rightOpen, overlay: false, pages: [] }
+  const state: {
+    panel: string | null
+    drawerOpen: boolean
+    rightOpen: boolean
+    overlay: boolean
+    pages: string[]
+    disabled?: boolean
+    missingButton?: boolean
+  } = { panel, drawerOpen, rightOpen, overlay: false, pages: [] }
   const button = Object.assign({}, element, {
     click() { actions.push(`back:${state.pages.pop()}`) },
     closest: () => null,
@@ -18,54 +52,72 @@ function fixture({ panel = 'plugins', drawerOpen = false, rightOpen = false, his
   const view = { ...element, querySelector: () => state.missingButton ? null : button }
   const plugins = {
     querySelectorAll: () => state.pages.length && state.pages.at(-1) !== 'more' ? [view] : [],
-    querySelector: (selector) => state.pages.at(-1) === 'more' && (!state.missingButton || selector.includes('data-plugin-group')) ? button : null,
+    querySelector: (selector: string) => state.pages.at(-1) === 'more' && (!state.missingButton || selector.includes('data-plugin-group')) ? button : null,
   }
   class KeyboardEvent {
-    constructor(key, options) { this.type = key; Object.assign(this, options) }
+    type: string
+    constructor(key: string, options: Record<string, unknown>) { this.type = key; Object.assign(this, options) }
   }
-  const schedules = { querySelector: () => state.pages.length ? { ...element, dispatchEvent(event) {
+  const schedules = { querySelector: () => state.pages.length ? { ...element, dispatchEvent(event: Record<string, unknown>) {
     assert.equal(event.type, 'keydown')
     assert.equal(event.key, 'Escape')
     assert.equal(event.bubbles, true)
     actions.push(`back:${state.pages.pop()}`)
   } } : null }
-  const main = { querySelector: (selector) => ({ '[data-plugin-panel]': state.panel === 'plugins' ? plugins : null,
+  const main = { querySelector: (selector: string) => ({ '[data-plugin-panel]': state.panel === 'plugins' ? plugins : null,
     '[data-testid="task-manager-page"]': state.panel === 'schedules' ? schedules : null })[selector] ?? null }
   const frame = {
-    hasAttribute: (name) => name === 'data-sidebar-collapsed' ? !state.drawerOpen : !state.rightOpen,
+    hasAttribute: (name: string) => name === 'data-sidebar-collapsed' ? !state.drawerOpen : !state.rightOpen,
     querySelector: () => main,
   }
-  const drawerModal = { ...element, matches: (selector) => selector === '[data-shortcut-modal="sidebar"]' }
+  const drawerModal = { ...element, matches: (selector: string) => selector === '[data-shortcut-modal="sidebar"]' }
   const overlay = { ...element, matches: () => false }
   const document = {
     querySelector: () => frame,
-    querySelectorAll: (selector) => {
+    querySelectorAll: (selector: string) => {
       assert.equal(selector, '[aria-modal="true"], [role="menu"]')
       return [...(state.drawerOpen ? [drawerModal] : []), ...(state.overlay ? [overlay] : [])]
     },
-    addEventListener: (name, listener) => listeners.set(name, listener),
-    removeEventListener: (name) => listeners.delete(name),
+    addEventListener: (name: string, listener: (event?: any) => void) => listeners.set(name, listener),
+    removeEventListener: (name: string) => listeners.delete(name),
   }
-  let dispose
-  runInNewContext(artifact, { document, KeyboardEvent, window: {
-    navigator: { standalone }, matchMedia: () => ({ matches: false }), history: { length: history },
-    getComputedStyle: () => ({ visibility: 'visible' }),
-    __ModuleLoader__: { load({ factory }) { factory().apply({
+  const restoreGlobals = installGlobals({
+    document,
+    KeyboardEvent,
+    window: {
+      navigator: { standalone },
+      matchMedia: () => ({ matches: false }),
+      history: { length: history },
+      getComputedStyle: () => ({ visibility: 'visible' }),
+    },
+  })
+  const ctx = createTestContext({
+    includeClientServices: false,
+    services: {
       layout: {
         panelInfo: { getSnapshot: () => ({ activePanelId: state.panel }) },
-        selectPanel: (panelId) => { state.panel = panelId; actions.push('conversation') },
+        selectPanel: (panelId: string | null) => { state.panel = panelId; actions.push('conversation') },
         toggleSidebar: () => { state.drawerOpen = !state.drawerOpen; actions.push('drawer') },
       },
       sidebarRight: { toggleExpanded: () => { state.rightOpen = false; actions.push('rightbar') } },
-      effect: (effect) => { dispose = effect() },
-    }) } },
-  } })
+    },
+  })
+  bundle.plugin.apply(ctx)
+  let disposed = false
+  const dispose = () => {
+    if (disposed) return
+    disposed = true
+    ctx.disposeSync()
+    ctx.assertClean()
+    restoreGlobals()
+  }
+  cleanups.push(dispose)
   return { actions, state, listeners, dispose, swipe({ x = 5, dx = 55, dy = 0 } = {}) {
-    listeners.get('touchstart')({ touches: [{ clientX: x, clientY: 0 }] })
+    listeners.get('touchstart')?.({ touches: [{ clientX: x, clientY: 0 }] })
     const event = { touches: [{ clientX: x + dx, clientY: dy }], cancelable: true, preventDefault() {} }
-    listeners.get('touchmove')(event)
-    listeners.get('touchmove')(event)
-    listeners.get('touchend')()
+    listeners.get('touchmove')?.(event)
+    listeners.get('touchmove')?.(event)
+    listeners.get('touchend')?.()
   } }
 }
 
